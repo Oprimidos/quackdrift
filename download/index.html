@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Quack Drift</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <style>
+    @font-face {
+      font-family: "QuackArcade";
+      src: url("../assets/QuackArcadeFont.ttf") format("truetype");
+      font-display: swap;
+    }
+    
+  :root {
+    --sky-top: #00b4ff;
+    --river-mid: #0086da;
+    --river-deep: #0454a0;
+    --ink: #16243e;
+    --ink-soft: #2e4366;
+    --cream: #fffdf6;
+    --cream-warm: #fff6dc;
+    --gold: #ffd54f;
+    --amber: #ff9f1c;
+    --wood: #c97428;
+    --emerald-top: #44e670;
+    --emerald-bot: #149b3e;
+    --emerald-lip: #0b5924;
+    --cyan: #5ce1ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Nunito", "Quicksand", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--river-mid) 44%, var(--river-deep) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Subtle sunlit river caustic bands + bubbles */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.22) 0, rgba(255,255,255,0.22) 5px, transparent 6px),
+      radial-gradient(circle at 86% 12%, rgba(255,255,255,0.18) 0, rgba(255,255,255,0.18) 8px, transparent 9px),
+      radial-gradient(circle at 74% 38%, rgba(255,255,255,0.14) 0, rgba(255,255,255,0.14) 6px, transparent 7px),
+      radial-gradient(circle at 22% 62%, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 9px, transparent 10px),
+      radial-gradient(circle at 90% 76%, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 5px, transparent 6px),
+      radial-gradient(ellipse 65% 18% at 50% 0%, rgba(255,250,210,0.26) 0%, rgba(255,250,210,0) 70%);
+  }
+  .river-wrap {
+    position: relative;
+    z-index: 1;
+  }
+  .arcade-card {
+    background: var(--cream);
+    border: 3.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 0 9px 0 var(--ink), 0 18px 34px rgba(4, 24, 58, 0.28);
+  }
+  .btn-emerald {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: linear-gradient(180deg, var(--emerald-top) 0%, var(--emerald-bot) 100%);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 13px 24px;
+    box-shadow: 0 5px 0 var(--emerald-lip), 0 8px 18px rgba(4, 24, 58, 0.26);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    text-shadow: 0 2px 0 rgba(7, 54, 21, 0.85);
+  }
+  .btn-emerald:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 var(--emerald-lip), 0 10px 22px rgba(4, 24, 58, 0.30); }
+  .btn-emerald:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--emerald-lip); }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: linear-gradient(180deg, #ffe36e 0%, #ffb01e 100%);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 13px 24px;
+    box-shadow: 0 5px 0 #9e5a08, 0 8px 18px rgba(4, 24, 58, 0.24);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+  }
+  .btn-gold:hover { filter: brightness(1.05); transform: translateY(-2px); box-shadow: 0 7px 0 #9e5a08, 0 10px 22px rgba(4, 24, 58, 0.28); }
+  .btn-gold:active { transform: translateY(3px); box-shadow: 0 2px 0 #9e5a08; }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.94rem;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 9px 18px;
+    box-shadow: 0 4px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); background: #fff9e6; }
+  .btn-white:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .lang-btn {
+    appearance: none;
+    background: #ffffff;
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.14s ease, box-shadow 0.1s ease;
+  }
+  .lang-btn:hover { background: #fff5cc; transform: translateY(-1px); }
+  .lang-btn.active {
+    background: linear-gradient(180deg, #ffe36e 0%, #ffb627 100%);
+    color: var(--ink);
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+  .lang-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .wave-divider {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin-bottom: -1px;
+  }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .logo {
+      max-width: 280px;
+      width: 78%;
+      height: auto;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 8px 0 rgba(22, 36, 62, 0.35));
+    }
+    .card {
+      padding: 28px 24px;
+    }
+    h1 {
+      font-family: "QuackArcade", "Arial Rounded MT Bold", sans-serif;
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 22px;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-bottom: 14px;
+      background: #e3f5ff;
+      color: #0b4a7d;
+      border: 2px solid #84c9f5;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .sub-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #ffe36e;
+      font-weight: 800;
+      text-decoration: none;
+      text-shadow: 0 2px 0 rgba(4, 34, 74, 0.45);
+    }
+    .sub-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="river-wrap wrap">
+    <img class="logo" src="../assets/logo.png" alt="Quack Drift" />
+    <div class="arcade-card card">
+      <span class="status-pill" id="statusPill">Choose your platform</span>
+      <h1>Download Quack Drift</h1>
+      <p id="statusMsg">Free endless river runner with 4 epic bosses and 29 unlockable duck skins. Offline ready!</p>
+      <div class="btn-stack">
+        <a class="btn-emerald" id="gpBtn" href="https://play.google.com/store/apps/details?id=com.mazlumarcanli.quackdrift">Get it on Google Play</a>
+        <a class="btn-gold" id="asBtn" href="https://apps.apple.com/app/quack-drift">Download on the App Store</a>
+        <a class="btn-white" href="../index.html#demo">&#9654; Play 15s Web Demo First</a>
+      </div>
+    </div>
+    <a class="sub-link" href="../index.html">&larr; Back to Official Website</a>
+  </div>
+
+  <script>
+    (function () {
+      var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.mazlumarcanli.quackdrift";
+      var IOS_URL = "https://apps.apple.com/app/quack-drift";
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var isAndroid = /android/.test(ua);
+      var isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var params = null;
+      var skipAuto = false;
+      try {
+        params = new URLSearchParams(window.location.search);
+        skipAuto = params.get("stay") === "1";
+      } catch (e) {}
+
+      var pill = document.getElementById("statusPill");
+      var msg = document.getElementById("statusMsg");
+
+      if (!skipAuto && isAndroid) {
+        pill.textContent = "Redirecting to Google Play...";
+        msg.textContent = "Taking you to Quack Drift on Google Play. Tap the button below if nothing happens.";
+        setTimeout(function () { window.location.href = ANDROID_URL; }, 120);
+      } else if (!skipAuto && isIOS) {
+        pill.textContent = "Redirecting to App Store...";
+        msg.textContent = "Taking you to Quack Drift on the App Store. Tap the button below if nothing happens.";
+        setTimeout(function () { window.location.href = IOS_URL; }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
